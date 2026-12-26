@@ -1,0 +1,6 @@
+DATA CONTOH FIKTIF - BUKAN DATA ASLI
+Daftar kelompok KKN
+Andi Contoh | 00000000001 | Kelompok 5
+Budi Contoh | 00000000002 | Kelompok 5
+Citra Contoh | 00000000003 | Kelompok 2
+Syarat KKN (contoh): sudah lulus minimal 100 SKS.
