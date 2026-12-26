@@ -1,28 +1,41 @@
-# Chatbot Dokumen (RAG)
+# Asisten Dokumen (Chatbot RAG)
 
-Unggah PDF, Word, Excel, atau TXT, lalu:
-- **Tanya Jawab**: jawaban AI berdasarkan isi dokumen, disertai sumber dan latensi.
-- **Cari Kata / Nama**: pencarian persis untuk menemukan dan menghitung nama atau NIM.
+Aplikasi percakapan untuk bertanya dan mencari di dalam dokumen PDF, DOCX, XLSX, atau TXT.
+Demo: https://asistendokumen.streamlit.app
 
-## Menjalankan di laptop
-1. Pasang Python 3.10 atau lebih baru.
-2. `pip install -r requirements.txt`
-3. Buat API key di https://aistudio.google.com/apikey
-4. Salin `.streamlit/secrets.toml.example` menjadi `.streamlit/secrets.toml`, isi API key.
-5. `streamlit run app.py`
+## Fitur
+- **Tanya AI**: jawaban berdasarkan isi dokumen, disertai sumber dan latensi.
+- **Cari kata / nama**: pencarian persis untuk menemukan dan menghitung nama atau NIM.
+- Pertanyaan lokasi ("halaman berapa ...") dijawab lewat pencarian persis.
+- Tombol stop untuk menghentikan proses jawaban.
 
-## Unggah ke Streamlit Community Cloud
-1. Unggah folder ini ke repositori GitHub.
-2. Di https://share.streamlit.io buat aplikasi baru, pilih `app.py`.
-3. Isi `GEMINI_API_KEY` pada menu Secrets.
+## Menjalankan di komputer
+```
+git clone https://github.com/jamilabdul1310-del/asitem-dokumen.git
+cd asitem-dokumen
+pip install -r requirements.txt
+```
+Buat file `.streamlit/secrets.toml` berisi `GEMINI_API_KEY = "kunci-anda"`
+(kunci dari https://aistudio.google.com/apikey), lalu:
+```
+streamlit run app.py
+```
 
-Jika API key dipasang di Secrets, semua pengunjung demo memakai kuota Anda.
+## Struktur
+- `app.py`: antarmuka Streamlit
+- `rag.py`: pembacaan dokumen, chunking, pencarian, dan RAG
+- `data/contoh_fiktif.txt`: data contoh fiktif
 
-## Konfigurasi (`rag.py`)
-Model `gemini-3.8-flash`, embedding `gemini-embedding-001`, chunk 1000 karakter,
-overlap 150, top-k 4, temperature 0.2, ChromaDB di memori.
+## Konfigurasi
+| Komponen | Nilai |
+|---|---|
+| LLM | gemini-3.5-flash-lite (temperature 0.2) |
+| Embedding | gemini-embedding-001 |
+| Vector DB | ChromaDB di memori (cosine, top-k 4) |
+| Chunk | 1000 karakter, overlap 150 |
 
-## Batasan
-- PDF hasil scan tidak terbaca (belum ada OCR).
-- Tanya jawab hanya melihat potongan paling relevan. Untuk daftar lengkap, pakai pencarian.
-- Pencarian mencocokkan per baris; nama yang terpotong ke dua baris bisa terlewat.
+## Batasan dan privasi
+- Belum ada OCR, sehingga PDF hasil pindai tidak terbaca.
+- File Word tidak memiliki nomor halaman.
+- AI hanya membaca potongan paling relevan; untuk daftar lengkap pakai pencarian.
+- Isi dokumen dikirim ke Google Gemini. Jangan unggah data pribadi atau rahasia.
